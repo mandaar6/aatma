@@ -1,4 +1,4 @@
-﻿# AATMA
+﻿# AATMA - AI-Based Threat Modeling Agent
 
 AATMA is a Docker-based workspace for reviewing the security of a software design. Describe a system and optionally attach an architecture diagram. Google Gemini generates a data-flow diagram showing trust boundaries and a report covering risks, proposed mitigations, and validation steps.
 
