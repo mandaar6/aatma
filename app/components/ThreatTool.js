@@ -14,6 +14,7 @@ export default function ThreatTool({ onBack }) {
             const formData = new FormData();
             formData.append("description", data.description);
             formData.append("model", data.model);
+            formData.append("project", data.project || "");
             if (data.image) {
                 formData.append("image", data.image);
             }

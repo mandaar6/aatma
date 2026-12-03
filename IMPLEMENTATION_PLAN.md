@@ -1,0 +1,15 @@
+# AATMA implementation plan
+
+Ship in vertical slices through the existing Docker Compose entry point.
+
+| Milestone | Implementation | Acceptance check |
+|---|---|---|
+| 1. Project evidence | Persist versioned text artifacts in SQLite on a named volume. Index source passages with FTS5. Let the reviewer select a project, attach evidence and see which excerpts accompany a generation request. | Replacing a file switches retrieval to the latest version. Restart preserves evidence. Identical filenames in other projects never appear. |
+| 2. Architecture and findings | Extract resources from Kubernetes and OpenAPI with format-aware parsers. Assign stable IDs to components, flows and boundaries. Let reviewers confirm facts or mark assumptions. Store findings with owners, status, mitigation, validation and evidence IDs. | A reviewer can open the cited source version, correct a component and reopen the same review after restart. Reject invented source IDs. |
+| 3. Provider selection | Move generation behind server-side Gemini, Anthropic and OpenAI-compatible adapters. Expose configured model IDs in the UI and support a local inference endpoint. Keep keys outside project data. Replace remote PNG rendering with browser export. | Run the same input through adapter fixtures, including text-only, image, invalid response and unavailable-provider cases. Verify local mode makes zero external requests. |
+| 4. Method playbooks | Apply OWASP's four review questions. Version STRIDE category coverage, STRIDE-LM privilege boundaries, LINDDUN interaction review and PASTA business-impact stages. Confirm whether MASTERO means CSA MAESTRO before migrating its label. Use DREAD as an explicit prioritization rubric and FIRST CVSS v4 as a deterministic vulnerability calculator. | Each playbook has required evidence, coverage and unknown fields. Compare example outputs with reviewer annotations and CVSS reference vectors. |
+| 5. Microsoft integration | Read .tm7 as structured data. Map supported diagrams and stable source identifiers, retain originals, list unsupported properties and threat records, preview conversion before acceptance. Evaluate export separately with Windows TMT. | Compare fixture counts, relationships and omissions against the source diagrams, including custom templates. Require a verified reopen in TMT before advertising export. |
+| 6. Change review | Compare confirmed snapshots by stable IDs. Reopen findings touched by changed evidence or flows. Preserve accepted decisions and provenance. Export the differential review. | A new ingress reopens the relevant review and preserves unrelated decisions. |
+| 7. Release evaluation | Measure reviewer time, valid citation rate and missed relevant findings against the same artifacts in a plain chat session. Address inherited dependency audit findings and test key isolation, project isolation and backup/restore. | Publish measured results and tested compatibility with the release. |
+
+Start with lexical retrieval. Add local embeddings and hybrid ranking only if a labeled retrieval set shows material misses. Keep method references versioned separately from project evidence.

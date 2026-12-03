@@ -1,9 +1,11 @@
 "use client";
 import { useState, useRef } from "react";
+import EvidencePanel from "./EvidencePanel";
 import { Upload, FileText, Settings, ArrowRight, Loader2, Image as ImageIcon } from "lucide-react";
 
 export default function InputSection({ onSubmit, isLoading }) {
     const [description, setDescription] = useState("");
+    const [project, setProject] = useState("");
     const [model, setModel] = useState("STRIDE");
     const [image, setImage] = useState(null);
     const [imagePreview, setImagePreview] = useState(null);
@@ -23,11 +25,12 @@ export default function InputSection({ onSubmit, isLoading }) {
 
     const handleSubmit = () => {
         if (!description && !image) return;
-        onSubmit({ description, model, image, imagePreview });
+        onSubmit({ description, model, image, imagePreview, project: project.trim() });
     };
 
     return (
         <div className="w-full max-w-4xl mx-auto space-y-8 animate-fade-in">
+            <EvidencePanel project={project} onChange={setProject} />
             <div className="grid grid-cols-1 md-grid-cols-2 gap-8">
                 {/* Left Column: Inputs */}
                 <div className="space-y-6">

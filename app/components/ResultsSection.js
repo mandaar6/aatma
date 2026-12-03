@@ -117,6 +117,13 @@ export default function ResultsSection({ result }) {
                     lineHeight: '1.8'
                 }}>
                     <ReactMarkdown>{analysis}</ReactMarkdown>
+                    {result.evidence?.length > 0 && <details>
+                        <summary>Project evidence sent for this review</summary>
+                        {result.evidence.map((item, index) => <article key={index}>
+                            <strong>{item.name} · revision {item.version} · line {item.line}</strong>
+                            <pre style={{whiteSpace: 'pre-wrap'}}>{item.text}</pre>
+                        </article>)}
+                    </details>}
                 </div>
 
                 <div className="absolute bottom-0 left-0 w-16 h-16 pointer-events-none">

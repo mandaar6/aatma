@@ -1,7 +1,11 @@
 services:
   aatma:
     build: .
+    volumes:
+      - project_data:/app/data
     ports:
       - "127.0.0.1:3000:3000"
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in .env}
+volumes:
+  project_data:

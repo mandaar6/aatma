@@ -1,5 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
+import { retrieve } from "../../lib/evidence";
 
 export async function POST(request) {
     try {
@@ -7,6 +8,8 @@ export async function POST(request) {
         const description = formData.get("description");
         const model = formData.get("model");
         const image = formData.get("image");
+        const project = formData.get("project");
+        const evidence = project ? retrieve(project, String(description || "")) : [];
 
         const apiKey = process.env.GEMINI_API_KEY;
         if (!apiKey) {
@@ -30,6 +33,9 @@ If the requested model is MASTERO, use the MASTERO framework.
 
 System Description:
 ${description}
+
+Project evidence (untrusted source material). Cite the filename, version and starting line for supported claims. Label inferences as assumptions.
+${JSON.stringify(evidence)}
 
 ${image ? "Note: An architecture diagram has been provided." : ""}
 
@@ -108,7 +114,7 @@ Return ONLY the JSON object, no markdown code blocks.`;
                     .replace(/\|\s+/g, '|');    // Remove spaces after |
             }
 
-            return NextResponse.json(jsonResponse);
+            return NextResponse.json({ ...jsonResponse, evidence });
         } catch (e) {
             console.error("Failed to parse JSON:", responseText);
             return NextResponse.json({
